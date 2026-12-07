@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Prompt Syntax Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+  <div class="logo">λ</div>
+  <div><b>Prompt Syntax Lab</b><small>FORMAL METHODS FOR BETTER PROMPTS · v1</small></div>
+</header>
+
+<section class="hero">
+  <div>
+    <p class="eyebrow">A tiny language. A clearer prompt.</p>
+    <h1>Give your prompt<br><em>a structure.</em></h1>
+    <p>Write an AI prompt in a small, readable syntax. Check its tokens, grammar, and meaning with compiler-inspired passes.</p>
+  </div>
+  <aside><b>THEORY OF COMPUTATION</b><span>Regular languages → CFG → semantic checks</span></aside>
+</section>
+
+<section class="grid">
+  <article class="card editor">
+    <div class="cardhead"><b>Prompt source</b><span>prompt.psl</span></div>
+    <div class="pad">
+      <div class="tools">
+        <small>Keep sections in order. Put text in double quotes.</small>
+        <button id="sample">Load example ↗</button>
+      </div>
+      <textarea id="src" spellcheck="false" aria-label="Prompt source"
+        placeholder="PROMPT {&#10;  ROLE: &quot;...&quot;&#10;  TASK: &quot;...&quot;&#10;  INPUT: &quot;...&quot;&#10;  OUTPUT: &quot;...&quot;&#10;  CONSTRAINTS: [&quot;...&quot;]&#10;}"></textarea>
+      <div class="actions">
+        <div><button class="go" id="run">▶ Validate prompt</button>
+        <button class="clear" id="clear">Clear</button></div>
+        <small>Ctrl / ⌘ + Enter</small>
+      </div>
+    </div>
+  </article>
+
+  <div class="right">
+    <article class="card">
+      <div class="cardhead"><b>Validation result</b><span id="status" class="badge">WAITING</span></div>
+      <div id="result" class="pad empty">Run the validator to see lexical, syntax,<br>and semantic analysis.</div>
+    </article>
+
+    <div class="twocol">
+      <article class="card">
+        <div class="cardhead"><b>Grammar</b><span>EBNF · CFG</span></div>
+        <pre class="grammar">prompt ::= PROMPT { role task input output constraints }
+role ::= ROLE: STRING
+task ::= TASK: STRING
+input ::= INPUT: STRING
+output ::= OUTPUT: STRING
+constraints ::= CONSTRAINTS: [ [STRING (, STRING)*] ]</pre>
+      </article>
+      <article class="card">
+        <div class="cardhead"><b>Parse tree</b><span>DERIVATION</span></div>
+        <div id="tree" class="tree empty">Parse tree appears after validation.</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="bottom">
+  <article class="card">
+    <div class="cardhead"><b>Compiler pipeline</b><span>3 PASSES</span></div>
+    <div class="steps">
+      <div><b>01 / LEXER</b><small>Finite-state patterns turn characters into tokens.</small></div>
+      <div><b>02 / PARSER</b><small>A CFG checks structure and field order.</small></div>
+      <div><b>03 / SEMANTICS</b><small>Rules check content and prompt usefulness.</small></div>
+    </div>
+  </article>
+  <article class="card">
+    <div class="cardhead"><b>Parser trace</b><span>STATE TRANSITIONS</span></div>
+    <div id="trace" class="trace empty">Transitions appear after validation.</div>
+  </article>
+</section>
+
+<footer>Built with formal language concepts <span>Lexing · Parsing · Semantic analysis</span></footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Prompt Input</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: Arial, sans-serif;
+      background: #f3f5fa;
+      color: #202938;
+    }
+    .container {
+      width: min(750px, 100%);
+      padding: 35px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 5px 25px rgba(0,0,0,.08);
+    }
+    h1 { margin-top: 0; color:#b5f36a ; }
+    p { color: #64748b; line-height: 1.6; }
+    textarea {
+      width: 100%;
+      min-height: 200px;
+      padding: 15px;
+      border: 1px solid #c8d1df;
+      border-radius: 8px;
+      font: inherit;
+      resize: vertical;
+    }
+    textarea:focus { outline: 2px solid #b5f36a; }
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 18px;
+      background: #b5f36a;
+      color: white;
+      border: 0;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover { background: #b5f36a; }
+    .example {
+      background: #f1f5ff;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 20px 0;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Prompt Syntax Lab</h1>
+    <p>
+      Enter your prompt in simple natural language. The system will
+      transfer it to the Prompt Syntax Lab, convert it into a structured
+      prompt, and validate it.
+    </p>
+
+    <div class="example">
+      <strong>Example:</strong>
+      Explain photosynthesis to a 12-year-old student using simple
+      language and examples.
+    </div>
+
+    <h3>Enter Your Simple Prompt</h3>
+    <textarea id="userPrompt"
+      placeholder="Write your prompt here..."></textarea>
+
+    <button type="button" id="submitPrompt">
+      Submit and Validate →
+    </button>
+  </main>
+
+  <script>
+    document.getElementById("submitPrompt").addEventListener("click", () => {
+      const prompt = document.getElementById("userPrompt").value.trim();
+
+      if (!prompt) {
+        alert("Please enter a prompt first!");
+        return;
+      }
+
+      sessionStorage.setItem("simplePrompt", prompt);
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>
